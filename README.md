@@ -104,3 +104,9 @@ git push -u origin main
 
 - **新しい枠組みを追加**: `src/data/frameworks.ts` の `FRAMEWORKS` 配列にオブジェクトを追加するだけで、自動的に地図・比較・検索・国プロファイルに反映されます。
 - **国データの確認**: `src/data/countries.ts` に約180カ国のISOコード・日本語名・地域情報が定義されています。
+
+---
+
+## セキュリティスキャン (OWASP ZAP DAST)
+
+GitHub Actions (`.github/workflows/zap-dast.yml`) により、PR / `main` プッシュ時のベースラインスキャンおよび定期フルスキャンを実施します。ローカル再現手順・`.zap/rules.tsv` の調整方法は [.zap/security-scan.md](.zap/security-scan.md) を参照してください。
