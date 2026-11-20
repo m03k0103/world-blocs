@@ -75,6 +75,9 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
   return (
     <div
       onClick={onClose}
+      role="dialog"
+      aria-modal="true"
+      aria-label={language === 'ja' ? '国・地域詳細プロフィール' : 'Country profile'}
       className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-900/60 backdrop-blur-sm animate-in fade-in duration-200"
     >
       <div
@@ -119,6 +122,8 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
 
           <button
             onClick={onClose}
+            aria-label={language === 'ja' ? '閉じる' : 'Close'}
+            title={language === 'ja' ? '閉じる' : 'Close'}
             className="p-2 hover:bg-white/10 rounded-full text-slate-300 hover:text-white transition-colors cursor-pointer"
           >
             <X className="w-5 h-5" />
@@ -133,7 +138,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
               <Award className="w-4 h-4 text-amber-500" />
               {t('modalFrameworksCount')}
             </div>
-            <div className="text-lg font-black font-mono text-blue-600 dark:text-blue-400">
+            <div className="text-lg font-black font-mono tabular-nums text-blue-600 dark:text-blue-400">
               {joinedFrameworks.length}
               <span className="text-xs font-normal text-slate-500 ml-1">
                 {language === 'ja' ? '件' : 'blocs'}
@@ -170,7 +175,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                       <Users className="w-3 h-3 text-emerald-500 shrink-0" />
                       {language === 'ja' ? '人口' : 'Population'}
                     </div>
-                    <div className="text-sm font-bold text-slate-800 dark:text-slate-100 mt-1">
+                    <div className="text-sm font-bold tabular-nums text-slate-800 dark:text-slate-100 mt-1">
                       {formatStatValue('population', stats.population, language)}
                     </div>
                   </div>
@@ -179,7 +184,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                       <DollarSign className="w-3 h-3 text-blue-500 shrink-0" />
                       {language === 'ja' ? '名目GDP' : 'Nominal GDP'}
                     </div>
-                    <div className="text-sm font-bold text-slate-800 dark:text-slate-100 mt-1">
+                    <div className="text-sm font-bold tabular-nums text-slate-800 dark:text-slate-100 mt-1">
                       {formatStatValue('gdp', stats.gdp, language)}
                     </div>
                   </div>
@@ -188,7 +193,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                       <TrendingUp className="w-3 h-3 text-indigo-500 shrink-0" />
                       {language === 'ja' ? '一人当たりGDP' : 'GDP per Capita'}
                     </div>
-                    <div className="text-sm font-bold text-slate-800 dark:text-slate-100 mt-1">
+                    <div className="text-sm font-bold tabular-nums text-slate-800 dark:text-slate-100 mt-1">
                       {formatStatValue('gdp_per_capita', stats.gdpPerCapita, language)}
                     </div>
                   </div>
@@ -197,7 +202,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                       <Sparkles className="w-3 h-3 text-purple-500 shrink-0" />
                       {language === 'ja' ? 'ジェンダーギャップ' : 'Gender Gap'}
                     </div>
-                    <div className="text-sm font-bold text-slate-800 dark:text-slate-100 mt-1 flex items-baseline gap-1">
+                    <div className="text-sm font-bold tabular-nums text-slate-800 dark:text-slate-100 mt-1 flex items-baseline gap-1">
                       {stats.genderGapScore !== undefined ? (
                         <>
                           <span>{formatStatValue('gender_gap', stats.genderGapScore, language)}</span>
@@ -233,7 +238,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                   <div key={catKey} className="space-y-3">
                     <h3 className="text-xs font-black uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                       <span>{catMeta ? (language === 'en' ? catMeta.labelEn : catMeta.labelJa) : catKey}</span>
-                      <span className="text-slate-300 font-mono">({items.length})</span>
+                      <span className="text-slate-300 font-mono tabular-nums">({items.length})</span>
                     </h3>
 
                     <div className="grid grid-cols-1 gap-2.5">
@@ -277,7 +282,7 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
                                     : item.status}
                                 </span>
 
-                                <div className="text-[11px] font-mono text-slate-400">
+                                <div className="text-[11px] font-mono tabular-nums text-slate-400">
                                   {getMembershipDateDetail(item, language).displayText}
                                   {(item.inForce || item.inForceDate) && (
                                     <span className="ml-1.5 text-emerald-600 dark:text-emerald-400 font-semibold">

@@ -218,7 +218,7 @@ export const TableView: React.FC<TableViewProps> = ({
 
       {/* 件数サマリーバー（上部表示） */}
       <div className="px-4 py-2.5 bg-slate-50/80 dark:bg-slate-900/60 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
-        <span className="font-semibold text-slate-700 dark:text-slate-200">
+        <span className="font-semibold tabular-nums text-slate-700 dark:text-slate-200">
           {(() => {
             const nonStateMembers = filteredMembers.filter((m) => isNonStateParticipant(m.countryCode));
             const stateCount = filteredMembers.length - nonStateMembers.length;
@@ -340,7 +340,7 @@ export const TableView: React.FC<TableViewProps> = ({
                           : m.currentStatus}
                       </span>
                     </td>
-                    <td className="py-3 px-4 font-mono text-xs font-semibold text-slate-700 dark:text-slate-300">
+                    <td className="py-3 px-4 font-mono tabular-nums text-xs font-semibold text-slate-700 dark:text-slate-300">
                       <div>
                         {getMembershipDateDetail(m, language).displayText || '—'}
                       </div>
@@ -379,11 +379,6 @@ export const TableView: React.FC<TableViewProps> = ({
             )}
           </tbody>
         </table>
-      </div>
-      <div className="p-3 bg-slate-50 dark:bg-slate-900 border-t border-slate-200 dark:border-slate-700 text-xs text-slate-500 text-right">
-        {language === 'ja'
-          ? `全 ${filteredMembers.length} カ国・地域を表示中`
-          : `Showing ${filteredMembers.length} countries & territories`}
       </div>
     </div>
   );

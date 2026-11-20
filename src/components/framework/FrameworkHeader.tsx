@@ -47,7 +47,7 @@ export const FrameworkHeader: React.FC<FrameworkHeaderProps> = ({
                 }
               </span>
             )}
-            <span className="text-blue-300 font-mono text-xs">
+            <span className="text-blue-300 font-mono tabular-nums text-xs">
               {t('establishedLabel')}: {framework.establishedYear}
               {t('yearSliderSuffix')}
               {framework.inForceYear &&
@@ -96,7 +96,7 @@ export const FrameworkHeader: React.FC<FrameworkHeaderProps> = ({
             <div className="text-xs text-blue-200 font-medium">
               {latestMembers.nonStates.length > 0 ? t('stateParticipants') : t('membersCount')}
             </div>
-            <div className="text-3xl font-black font-mono mt-0.5 text-white">
+            <div className="text-3xl font-black font-mono tabular-nums mt-0.5 text-white">
               {latestMembers.states.length}
               <span className="text-sm font-normal text-blue-200 ml-1">
                 {latestMembers.nonStates.length > 0
@@ -105,14 +105,14 @@ export const FrameworkHeader: React.FC<FrameworkHeaderProps> = ({
               </span>
             </div>
             {latestMembers.nonStates.length > 0 && (
-              <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/30 text-blue-100 border border-blue-400/30 text-[11px] font-medium">
+              <div className="mt-1.5 inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-blue-500/30 text-blue-100 border border-blue-400/30 text-[11px] font-medium tabular-nums">
                 <span>
                   +{latestMembers.nonStates.length} {t('nonStateParticipantsSuffix')}
                 </span>
               </div>
             )}
             {selectedYear !== currentMaxYear && (
-              <div className="text-[11px] text-blue-300/80 font-mono mt-1">
+              <div className="text-[11px] text-blue-300/80 font-mono tabular-nums mt-1">
                 {language === 'ja'
                   ? `${selectedYear}年当時: ${activeMembers.states.length}カ国${
                       activeMembers.nonStates.length > 0

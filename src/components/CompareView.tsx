@@ -235,7 +235,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </div>
             <span className="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
           </div>
-          <div className="text-3xl font-black font-mono mt-2">
+          <div className="text-3xl font-black font-mono tabular-nums mt-2">
             {frameworkA ? comparisonResults.aOnly.length : 0}
             <span className="text-sm font-normal ml-1">{t('countriesSuffix')}</span>
           </div>
@@ -261,7 +261,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </div>
             <span className="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
           </div>
-          <div className="text-3xl font-black font-mono mt-2 text-purple-900 dark:text-purple-100">
+          <div className="text-3xl font-black font-mono tabular-nums mt-2 text-purple-900 dark:text-purple-100">
             {frameworkA && frameworkB ? comparisonResults.both.length : 0}
             <span className="text-sm font-normal ml-1">{t('countriesSuffix')}</span>
           </div>
@@ -287,7 +287,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
             </div>
             <span className="w-2.5 h-2.5 rounded-full bg-red-500"></span>
           </div>
-          <div className="text-3xl font-black font-mono mt-2">
+          <div className="text-3xl font-black font-mono tabular-nums mt-2">
             {frameworkB ? comparisonResults.bOnly.length : 0}
             <span className="text-sm font-normal ml-1">{t('countriesSuffix')}</span>
           </div>
@@ -355,7 +355,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
 
         {(filterIntersection === 'all' || filterIntersection === 'both') && frameworkA && frameworkB && comparisonResults.both.length > 0 && (
           <div className="p-3 rounded-xl bg-purple-50 dark:bg-purple-950/30 border border-purple-200 dark:border-purple-800">
-            <div className="text-xs font-bold text-purple-800 dark:text-purple-300 mb-2">
+            <div className="text-xs font-bold tabular-nums text-purple-800 dark:text-purple-300 mb-2">
               ★ {language === 'ja'
                 ? `${frameworkA.acronym} と ${frameworkB.acronym} の両方に参加している国（${comparisonResults.both.length}カ国）`
                 : `Countries in both ${frameworkA.acronym} and ${frameworkB.acronym} (${comparisonResults.both.length} countries)`}
@@ -377,7 +377,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
 
         {(filterIntersection === 'all' || filterIntersection === 'a_only') && frameworkA && comparisonResults.aOnly.length > 0 && (
           <div className="p-3 rounded-xl bg-blue-50 dark:bg-blue-950/30 border border-blue-200 dark:border-blue-800">
-            <div className="text-xs font-bold text-blue-800 dark:text-blue-300 mb-2">
+            <div className="text-xs font-bold tabular-nums text-blue-800 dark:text-blue-300 mb-2">
               {language === 'ja'
                 ? `${frameworkA.acronym} のみに参加している国（${comparisonResults.aOnly.length}カ国）`
                 : `Countries in ${frameworkA.acronym} only (${comparisonResults.aOnly.length} countries)`}
@@ -399,7 +399,7 @@ export const CompareView: React.FC<CompareViewProps> = ({
 
         {(filterIntersection === 'all' || filterIntersection === 'b_only') && frameworkB && comparisonResults.bOnly.length > 0 && (
           <div className="p-3 rounded-xl bg-red-50 dark:bg-red-950/30 border border-red-200 dark:border-red-800">
-            <div className="text-xs font-bold text-red-800 dark:text-red-300 mb-2">
+            <div className="text-xs font-bold tabular-nums text-red-800 dark:text-red-300 mb-2">
               {language === 'ja'
                 ? `${frameworkB.acronym} のみに参加している国（${comparisonResults.bOnly.length}カ国）`
                 : `Countries in ${frameworkB.acronym} only (${comparisonResults.bOnly.length} countries)`}

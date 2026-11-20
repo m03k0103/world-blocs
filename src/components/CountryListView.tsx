@@ -105,7 +105,7 @@ export const CountryListView: React.FC<CountryListViewProps> = ({ onSelectCountr
 
       {/* 件数サマリー（上部表示） */}
       <div className="flex items-center justify-between text-xs text-slate-500 px-1 -mt-2">
-        <span className="font-semibold text-slate-700 dark:text-slate-300">
+        <span className="font-semibold tabular-nums text-slate-700 dark:text-slate-300">
           {language === 'ja'
             ? `計 ${filteredCountries.length} カ国・地域を表示中`
             : `Showing ${filteredCountries.length} countries & territories`}
@@ -152,7 +152,7 @@ export const CountryListView: React.FC<CountryListViewProps> = ({ onSelectCountr
 
               <div className="text-right shrink-0">
                 {count > 0 ? (
-                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
+                  <span className="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-bold tabular-nums bg-blue-50 dark:bg-blue-900/40 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-800">
                     <ShieldCheck className="w-3.5 h-3.5" />
                     {count} {language === 'ja' ? '枠組み' : 'blocs'}
                   </span>
@@ -163,11 +163,6 @@ export const CountryListView: React.FC<CountryListViewProps> = ({ onSelectCountr
             </div>
           );
         })}
-      </div>
-      <div className="text-center text-xs text-slate-500 pt-2">
-        {language === 'ja'
-          ? `計 ${filteredCountries.length} カ国・地域を表示中`
-          : `Showing ${filteredCountries.length} countries & territories`}
       </div>
     </div>
   );

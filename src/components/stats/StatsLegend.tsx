@@ -49,7 +49,7 @@ export const StatsLegend: React.FC<StatsLegendProps> = ({
                 <div className="font-bold text-blue-900 dark:text-blue-300">
                   {language === 'ja' ? '高所得国 (HIC)' : 'High Income'}
                 </div>
-                <div className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">≥ $14,006</div>
+                <div className="text-slate-500 dark:text-slate-400 font-mono tabular-nums text-[10px]">≥ $14,006</div>
               </div>
             </div>
             <div className="flex items-center gap-2 p-2 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800/60">
@@ -61,7 +61,7 @@ export const StatsLegend: React.FC<StatsLegendProps> = ({
                 <div className="font-bold text-sky-900 dark:text-sky-300">
                   {language === 'ja' ? '高中所得国 (UMIC)' : 'Upper-Middle'}
                 </div>
-                <div className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">$4,516 - $14,005</div>
+                <div className="text-slate-500 dark:text-slate-400 font-mono tabular-nums text-[10px]">$4,516 - $14,005</div>
               </div>
             </div>
             <div className="flex items-center gap-2 p-2 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800/60">
@@ -73,7 +73,7 @@ export const StatsLegend: React.FC<StatsLegendProps> = ({
                 <div className="font-bold text-amber-900 dark:text-amber-300">
                   {language === 'ja' ? '低中所得国 (LMIC)' : 'Lower-Middle'}
                 </div>
-                <div className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">$1,146 - $4,515</div>
+                <div className="text-slate-500 dark:text-slate-400 font-mono tabular-nums text-[10px]">$1,146 - $4,515</div>
               </div>
             </div>
             <div className="flex items-center gap-2 p-2 rounded-xl bg-rose-50 dark:bg-rose-950/40 border border-rose-200 dark:border-rose-800/60">
@@ -85,7 +85,7 @@ export const StatsLegend: React.FC<StatsLegendProps> = ({
                 <div className="font-bold text-rose-900 dark:text-rose-300">
                   {language === 'ja' ? '低所得国 (LIC)' : 'Low Income'}
                 </div>
-                <div className="text-slate-500 dark:text-slate-400 font-mono text-[10px]">≤ $1,145</div>
+                <div className="text-slate-500 dark:text-slate-400 font-mono tabular-nums text-[10px]">≤ $1,145</div>
               </div>
             </div>
           </div>
@@ -114,7 +114,7 @@ export const StatsLegend: React.FC<StatsLegendProps> = ({
           />
 
           {/* 最小・中間・最大値ラベル */}
-          <div className="flex items-center justify-between text-[11px] font-mono font-medium text-slate-600 dark:text-slate-400">
+          <div className="flex items-center justify-between text-[11px] font-mono tabular-nums font-medium text-slate-600 dark:text-slate-400">
             <span>
               {language === 'ja' ? '最小: ' : 'Min: '}
               {formatStatValue(activeIndicator, minVal, language)}

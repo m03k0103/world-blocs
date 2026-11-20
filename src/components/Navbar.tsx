@@ -1,7 +1,8 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import type { ViewMode, Country, Framework } from '../types';
-import { Globe, Layers, GitCompare, Shield, Languages, BarChart3 } from 'lucide-react';
+import { Globe, Layers, GitCompare, Shield, Languages, BarChart3, Sun, Moon } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { getInitialTheme, applyTheme, toggleThemeMode, type ThemeMode } from '../utils/themeUtils';
 
 interface NavbarProps {
   currentMode: ViewMode;
@@ -16,9 +17,14 @@ export const Navbar: React.FC<NavbarProps> = ({
   onSelectFramework,
 }) => {
   const { language, setLanguage, t } = useLanguage();
+  const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
+
+  useEffect(() => {
+    applyTheme(theme);
+  }, [theme]);
 
   return (
-    <header className="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
+    <header className="app-header sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur-md border-b border-slate-200 dark:border-slate-800 shadow-sm">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="flex items-center justify-between h-16 gap-4">
           {/* ロゴ & タイトル */}
@@ -96,10 +102,11 @@ export const Navbar: React.FC<NavbarProps> = ({
 
             {/* 日英切替トグル */}
             <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">
-              <div className="flex items-center gap-1 px-1.5 text-slate-400 hidden xl:flex">
+              <div className="hidden xl:flex items-center gap-1 px-1.5 text-slate-400">
                 <Languages className="w-3.5 h-3.5" />
               </div>
               <button
+                type="button"
                 onClick={() => setLanguage('ja')}
                 className={`px-2 py-1 rounded-lg transition-all cursor-pointer ${
                   language === 'ja'
@@ -111,6 +118,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                 JA
               </button>
               <button
+                type="button"
                 onClick={() => setLanguage('en')}
                 className={`px-2 py-1 rounded-lg transition-all cursor-pointer ${
                   language === 'en'
@@ -122,6 +130,37 @@ export const Navbar: React.FC<NavbarProps> = ({
                 EN
               </button>
             </div>
+
+            {/* Light / Dark テーマ切替トグル (Design.md §1.1) */}
+            <button
+              type="button"
+              onClick={() => setTheme((prev) => toggleThemeMode(prev))}
+              className="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors cursor-pointer"
+              title={
+                language === 'ja'
+                  ? theme === 'light'
+                    ? 'ダークテーマに切替'
+                    : 'ライトテーマに切替'
+                  : theme === 'light'
+                  ? 'Switch to Dark Theme'
+                  : 'Switch to Light Theme'
+              }
+              aria-label={
+                language === 'ja'
+                  ? theme === 'light'
+                    ? 'ダークテーマに切替'
+                    : 'ライトテーマに切替'
+                  : theme === 'light'
+                  ? 'Switch to Dark Theme'
+                  : 'Switch to Light Theme'
+              }
+            >
+              {theme === 'light' ? (
+                <Moon className="w-4 h-4" />
+              ) : (
+                <Sun className="w-4 h-4 text-amber-400" />
+              )}
+            </button>
           </div>
         </div>
       </div>

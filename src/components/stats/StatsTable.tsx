@@ -140,7 +140,7 @@ export const StatsTable: React.FC<StatsTableProps> = ({
             <h3 className="text-lg font-bold text-slate-900 dark:text-white">
               {language === 'ja' ? '国別統計ランキング & データ一覧' : 'Country Ranking & Data Table'}
             </h3>
-            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5">
+            <p className="text-xs text-slate-500 dark:text-slate-400 mt-0.5 tabular-nums">
               {language === 'ja'
                 ? `表示中: ${filteredTableData.length} カ国・地域`
                 : `Showing: ${filteredTableData.length} countries & territories`}
@@ -251,7 +251,7 @@ export const StatsTable: React.FC<StatsTableProps> = ({
                       isSelected ? 'bg-orange-50/80 dark:bg-orange-950/30' : ''
                     }`}
                   >
-                    <td className="py-3 px-4 font-mono font-bold text-slate-500 dark:text-slate-400">
+                    <td className="py-3 px-4 font-mono tabular-nums font-bold text-slate-500 dark:text-slate-400">
                       {rank ? `#${rank}` : '—'}
                     </td>
                     <td className="py-3 px-4 font-medium text-slate-900 dark:text-slate-100">
@@ -297,7 +297,7 @@ export const StatsTable: React.FC<StatsTableProps> = ({
                         )
                       ) : (
                         <div className="space-y-1">
-                          <div className="font-bold text-slate-900 dark:text-white font-mono">
+                          <div className="font-bold text-slate-900 dark:text-white font-mono tabular-nums">
                             {formatStatValue(activeIndicator, item.value, language)}
                           </div>
                           {indicatorMeta.scaleType === 'log' ? null : (
@@ -311,10 +311,10 @@ export const StatsTable: React.FC<StatsTableProps> = ({
                         </div>
                       )}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono text-slate-700 dark:text-slate-300">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {formatStatValue('gdp_per_capita', stats?.gdpPerCapita, language)}
                     </td>
-                    <td className="py-3 px-4 text-right font-mono text-slate-700 dark:text-slate-300">
+                    <td className="py-3 px-4 text-right font-mono tabular-nums text-slate-700 dark:text-slate-300">
                       {stats?.genderGapScore !== undefined ? (
                         <span>
                           {formatStatValue('gender_gap', stats.genderGapScore, language)}

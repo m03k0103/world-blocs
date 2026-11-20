@@ -245,7 +245,7 @@ export const FrameworkView: React.FC<FrameworkViewProps> = ({
                   <span className="font-medium text-slate-700 dark:text-slate-300">
                     {language === 'en' ? v.labelEn : v.labelJa}
                   </span>
-                  <span className="font-mono font-bold text-slate-500 dark:text-slate-400 text-[11px] ml-0.5">
+                  <span className="font-mono tabular-nums font-bold text-slate-500 dark:text-slate-400 text-[11px] ml-0.5">
                     ({count})
                   </span>
                 </div>

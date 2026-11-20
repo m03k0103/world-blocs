@@ -48,7 +48,7 @@ export const StatsSummaryCards: React.FC<StatsSummaryCardsProps> = ({
             </span>
             <span className="w-2.5 h-2.5 rounded-full bg-blue-600" />
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
+          <div className="mt-2 flex items-baseline gap-2 tabular-nums">
             <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
               {indicatorStatsData.countHic}
             </span>
@@ -71,7 +71,7 @@ export const StatsSummaryCards: React.FC<StatsSummaryCardsProps> = ({
             </span>
             <span className="w-2.5 h-2.5 rounded-full bg-sky-500" />
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
+          <div className="mt-2 flex items-baseline gap-2 tabular-nums">
             <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
               {indicatorStatsData.countUmic}
             </span>
@@ -94,7 +94,7 @@ export const StatsSummaryCards: React.FC<StatsSummaryCardsProps> = ({
             </span>
             <span className="w-2.5 h-2.5 rounded-full bg-amber-500" />
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
+          <div className="mt-2 flex items-baseline gap-2 tabular-nums">
             <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
               {indicatorStatsData.countLmic}
             </span>
@@ -117,7 +117,7 @@ export const StatsSummaryCards: React.FC<StatsSummaryCardsProps> = ({
             </span>
             <span className="w-2.5 h-2.5 rounded-full bg-rose-500" />
           </div>
-          <div className="mt-2 flex items-baseline gap-2">
+          <div className="mt-2 flex items-baseline gap-2 tabular-nums">
             <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
               {indicatorStatsData.countLic}
             </span>
@@ -146,7 +146,7 @@ export const StatsSummaryCards: React.FC<StatsSummaryCardsProps> = ({
           </span>
           <Users className="w-4 h-4 text-slate-400" />
         </div>
-        <div className="mt-2 flex items-baseline gap-2">
+        <div className="mt-2 flex items-baseline gap-2 tabular-nums">
           <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
             {indicatorStatsData.countWithData}
           </span>
@@ -183,7 +183,7 @@ export const StatsSummaryCards: React.FC<StatsSummaryCardsProps> = ({
                 {getLocalizedName(indicatorStatsData.topItem.country, language)}
               </span>
             </div>
-            <p className="text-xs font-bold font-mono text-emerald-600 dark:text-emerald-400 mt-1">
+            <p className="text-xs font-bold font-mono tabular-nums text-emerald-600 dark:text-emerald-400 mt-1">
               {formatStatValue(activeIndicator, indicatorStatsData.topItem.value, language)}
             </p>
           </div>
@@ -210,7 +210,7 @@ export const StatsSummaryCards: React.FC<StatsSummaryCardsProps> = ({
                 {getLocalizedName(indicatorStatsData.bottomItem.country, language)}
               </span>
             </div>
-            <p className="text-xs font-bold font-mono text-slate-600 dark:text-slate-400 mt-1">
+            <p className="text-xs font-bold font-mono tabular-nums text-slate-600 dark:text-slate-400 mt-1">
               {formatStatValue(activeIndicator, indicatorStatsData.bottomItem.value, language)}
             </p>
           </div>
@@ -240,25 +240,25 @@ export const StatsSummaryCards: React.FC<StatsSummaryCardsProps> = ({
         <div className="mt-2">
           {selectedFramework && activeIndicator === 'population' && worldTotals.totalPop > 0 ? (
             <div>
-              <span className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">
+              <span className="text-2xl sm:text-3xl font-black tabular-nums text-blue-600 dark:text-blue-400">
                 {((indicatorStatsData.sumValue / worldTotals.totalPop) * 100).toFixed(1)}%
               </span>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] tabular-nums text-slate-400 mt-1">
                 {formatStatValue('population', indicatorStatsData.sumValue, language)}
               </p>
             </div>
           ) : selectedFramework && activeIndicator === 'gdp' && worldTotals.totalGdp > 0 ? (
             <div>
-              <span className="text-2xl sm:text-3xl font-black text-blue-600 dark:text-blue-400">
+              <span className="text-2xl sm:text-3xl font-black tabular-nums text-blue-600 dark:text-blue-400">
                 {((indicatorStatsData.sumValue / worldTotals.totalGdp) * 100).toFixed(1)}%
               </span>
-              <p className="text-[11px] text-slate-400 mt-1">
+              <p className="text-[11px] tabular-nums text-slate-400 mt-1">
                 {formatStatValue('gdp', indicatorStatsData.sumValue, language)}
               </p>
             </div>
           ) : (
             <div>
-              <span className="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">
+              <span className="text-2xl sm:text-3xl font-black tabular-nums text-slate-900 dark:text-white">
                 {formatStatValue(activeIndicator, indicatorStatsData.averageValue, language)}
               </span>
               <p className="text-[11px] text-slate-400 mt-1">
