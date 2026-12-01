@@ -104,9 +104,10 @@ export const FrameworkView: React.FC<FrameworkViewProps> = ({
     const list: { year: number; label: string }[] = [];
     list.push({ year: selectedFramework.establishedYear, label: t('milestoneEstablished') });
 
-    // 大きな加盟年を抽出
+    // 大きな加盟年を抽出（正式加盟・締約国・参加国のみ対象）
     const yearCounts: Record<number, number> = {};
     selectedFramework.members.forEach((m) => {
+      if (!isFullMemberStatus(m.status)) return;
       const joinYear = getEffectiveMembershipYear(m);
       if (joinYear && joinYear !== selectedFramework.establishedYear) {
         yearCounts[joinYear] = (yearCounts[joinYear] || 0) + 1;

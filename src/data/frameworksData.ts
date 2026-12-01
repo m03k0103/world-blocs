@@ -1495,11 +1495,14 @@ export const FRAMEWORKS: Framework[] = [
       { countryCode: 'PSE', status: 'member', joined: '19760909', notes: '1976年正式加盟（PLO/パレスチナ国）' },
       { countryCode: 'DJI', status: 'member', joined: '19770904', notes: '1977年加盟' },
       { countryCode: 'COM', status: 'member', joined: '19931120', notes: '1993年加盟' },
-      // オブザーバー
+      // オブザーバー (7カ国)
       { countryCode: 'BRA', status: 'observer', joined: '2003', notes: '2003年オブザーバー参加' },
       { countryCode: 'ERI', status: 'observer', joined: '2003', notes: '2003年オブザーバー参加' },
+      { countryCode: 'ARM', status: 'observer', joined: '2004', notes: '2004年オブザーバー参加' },
+      { countryCode: 'TCD', status: 'observer', joined: '2005', notes: '2005年オブザーバー参加' },
       { countryCode: 'VEN', status: 'observer', joined: '2006', notes: '2006年オブザーバー参加' },
-      { countryCode: 'IND', status: 'observer', joined: '2007', notes: '2007年オブザーバー参加' }
+      { countryCode: 'IND', status: 'observer', joined: '2007', notes: '2007年オブザーバー参加' },
+      { countryCode: 'GRC', status: 'observer', joined: '2021', notes: '2021年オブザーバー参加' }
     ]
   },
   {
