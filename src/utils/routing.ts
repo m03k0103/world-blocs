@@ -1,5 +1,16 @@
-import type { ViewMode, Framework } from '../types';
+import type { ViewMode, Framework, StatIndicatorId } from '../types';
 import { findFramework, normalizeFrameworkKey } from './frameworkUtils';
+import { getEntity } from './countryUtils';
+
+export const DEFAULT_MAX_YEAR = 2026;
+
+export const VALID_STAT_INDICATORS: readonly StatIndicatorId[] = [
+  'population',
+  'gdp',
+  'gdp_per_capita',
+  'gender_gap',
+  'income_level',
+];
 
 // 文字列を正規化して比較（後方互換）
 export function normalizeKey(str: string): string {
@@ -8,6 +19,7 @@ export function normalizeKey(str: string): string {
 
 // 枠組み特定ヘルパーは frameworkUtils に一元化（完全後方互換 re-export）
 export { findFramework };
+
 // URL用スラッグの生成（スペースをハイフンに変換）
 export function formatFrameworkSlug(f: Framework): string {
   return encodeURIComponent(f.acronym.replace(/\s+/g, '-'));
@@ -18,15 +30,68 @@ export interface ParsedRoute {
   framework: Framework | null;
   compareA: Framework | null;
   compareB: Framework | null;
+  countryCode: string | null;
+  statsIndicator: StatIndicatorId;
+  statsFrameworkId: string;
+  frameworkYear: number | null;
+  frameworkTab: 'map' | 'table';
 }
 
-// URLからルート情報（mode, framework, compareA, compareB）を特定するパーサー
+export interface TargetUrlOptions {
+  countryCode?: string | null;
+  statsIndicator?: StatIndicatorId;
+  statsFrameworkId?: string;
+  frameworkYear?: number | null;
+  frameworkTab?: 'map' | 'table';
+}
+
+function parseDetailParams(params: URLSearchParams) {
+  const rawCountry = (params.get('country') || params.get('c') || '').trim().toUpperCase();
+  const resolvedEntity = rawCountry ? getEntity(rawCountry) : undefined;
+  const countryCode = resolvedEntity ? resolvedEntity.alpha3 : null;
+
+  const rawIndicator = (params.get('indicator') || params.get('ind') || '').trim() as StatIndicatorId;
+  const statsIndicator: StatIndicatorId = VALID_STAT_INDICATORS.includes(rawIndicator)
+    ? rawIndicator
+    : 'population';
+
+  const rawFrameworkFilter = (params.get('f') || params.get('framework') || '').trim();
+  const matchedFilterFw =
+    rawFrameworkFilter && rawFrameworkFilter.toLowerCase() !== 'all'
+      ? findFramework(rawFrameworkFilter)
+      : null;
+  const statsFrameworkId = matchedFilterFw ? matchedFilterFw.id : 'all';
+
+  const rawYear = (params.get('year') || params.get('y') || '').trim();
+  const parsedYear = rawYear ? Number.parseInt(rawYear, 10) : NaN;
+  const frameworkYear =
+    Number.isInteger(parsedYear) && parsedYear >= 1900 && parsedYear <= DEFAULT_MAX_YEAR
+      ? parsedYear
+      : null;
+
+  const rawTab = (params.get('tab') || '').trim().toLowerCase();
+  const frameworkTab: 'map' | 'table' = rawTab === 'table' ? 'table' : 'map';
+
+  return {
+    countryCode,
+    statsIndicator,
+    statsFrameworkId,
+    frameworkYear,
+    frameworkTab,
+  };
+}
+
+// URLからルート情報（mode, framework, compareA, compareB, 詳細切り口パラメータ）を特定するパーサー
 export function parseRouteFromUrl(
   basePath: string,
   pathnameArg?: string,
   searchArg?: string,
   hashArg?: string
 ): ParsedRoute {
+  const rawSearch = searchArg ?? (typeof window !== 'undefined' ? window.location.search : '');
+  const params = new URLSearchParams(rawSearch);
+  const detail = parseDetailParams(params);
+
   // 1. パス解析
   const rawPathname =
     pathnameArg ?? (typeof window !== 'undefined' ? window.location.pathname : '/');
@@ -47,6 +112,11 @@ export function parseRouteFromUrl(
       framework: null,
       compareA: null,
       compareB: null,
+      countryCode: detail.countryCode,
+      statsIndicator: detail.statsIndicator,
+      statsFrameworkId: detail.statsFrameworkId,
+      frameworkYear: null,
+      frameworkTab: 'map',
     };
   }
 
@@ -74,6 +144,11 @@ export function parseRouteFromUrl(
       framework: null,
       compareA: compA,
       compareB: compB,
+      countryCode: detail.countryCode,
+      statsIndicator: 'population',
+      statsFrameworkId: 'all',
+      frameworkYear: null,
+      frameworkTab: 'map',
     };
   }
 
@@ -87,6 +162,11 @@ export function parseRouteFromUrl(
       framework: null,
       compareA: null,
       compareB: null,
+      countryCode: detail.countryCode,
+      statsIndicator: 'population',
+      statsFrameworkId: 'all',
+      frameworkYear: null,
+      frameworkTab: 'map',
     };
   }
 
@@ -99,14 +179,23 @@ export function parseRouteFromUrl(
         framework: matched,
         compareA: null,
         compareB: null,
+        countryCode: detail.countryCode,
+        statsIndicator: 'population',
+        statsFrameworkId: 'all',
+        frameworkYear: detail.frameworkYear,
+        frameworkTab: detail.frameworkTab,
       };
     }
   }
 
   // 2. クエリパラメータフォールバック
-  const rawSearch = searchArg ?? (typeof window !== 'undefined' ? window.location.search : '');
-  const params = new URLSearchParams(rawSearch);
-  const qMode = params.get('mode') || params.get('tab');
+  const rawTabParam = (params.get('tab') || '').trim().toLowerCase();
+  const qMode = (
+    params.get('mode') ||
+    (rawTabParam !== 'map' && rawTabParam !== 'table' ? rawTabParam : '')
+  )
+    .trim()
+    .toLowerCase();
   const qCompare = params.get('compare');
   const qParamA = params.get('a');
   const qParamB = params.get('b');
@@ -129,6 +218,11 @@ export function parseRouteFromUrl(
       framework: null,
       compareA: compA,
       compareB: compB,
+      countryCode: detail.countryCode,
+      statsIndicator: 'population',
+      statsFrameworkId: 'all',
+      frameworkYear: null,
+      frameworkTab: 'map',
     };
   }
 
@@ -138,6 +232,11 @@ export function parseRouteFromUrl(
       framework: null,
       compareA: null,
       compareB: null,
+      countryCode: detail.countryCode,
+      statsIndicator: detail.statsIndicator,
+      statsFrameworkId: detail.statsFrameworkId,
+      frameworkYear: null,
+      frameworkTab: 'map',
     };
   }
 
@@ -147,6 +246,11 @@ export function parseRouteFromUrl(
       framework: null,
       compareA: null,
       compareB: null,
+      countryCode: detail.countryCode,
+      statsIndicator: 'population',
+      statsFrameworkId: 'all',
+      frameworkYear: null,
+      frameworkTab: 'map',
     };
   }
 
@@ -158,6 +262,11 @@ export function parseRouteFromUrl(
         framework: matched,
         compareA: null,
         compareB: null,
+        countryCode: detail.countryCode,
+        statsIndicator: 'population',
+        statsFrameworkId: 'all',
+        frameworkYear: detail.frameworkYear,
+        frameworkTab: detail.frameworkTab,
       };
     }
   }
@@ -175,6 +284,24 @@ export function parseRouteFromUrl(
         framework: null,
         compareA: compA,
         compareB: compB,
+        countryCode: detail.countryCode,
+        statsIndicator: 'population',
+        statsFrameworkId: 'all',
+        frameworkYear: null,
+        frameworkTab: 'map',
+      };
+    }
+    if (hashSegments.length > 0 && hashSegments[0].toLowerCase() === 'stats') {
+      return {
+        mode: 'stats',
+        framework: null,
+        compareA: null,
+        compareB: null,
+        countryCode: detail.countryCode,
+        statsIndicator: detail.statsIndicator,
+        statsFrameworkId: detail.statsFrameworkId,
+        frameworkYear: null,
+        frameworkTab: 'map',
       };
     }
     if (hashSegments.length > 0) {
@@ -185,6 +312,11 @@ export function parseRouteFromUrl(
           framework: matched,
           compareA: null,
           compareB: null,
+          countryCode: detail.countryCode,
+          statsIndicator: 'population',
+          statsFrameworkId: 'all',
+          frameworkYear: detail.frameworkYear,
+          frameworkTab: detail.frameworkTab,
         };
       }
     }
@@ -196,6 +328,11 @@ export function parseRouteFromUrl(
     framework: null,
     compareA: null,
     compareB: null,
+    countryCode: detail.countryCode,
+    statsIndicator: 'population',
+    statsFrameworkId: 'all',
+    frameworkYear: null,
+    frameworkTab: 'map',
   };
 }
 
@@ -205,25 +342,55 @@ export function getTargetUrl(
   mode: ViewMode,
   framework: Framework | null,
   compA: Framework | null,
-  compB: Framework | null
+  compB: Framework | null,
+  options?: TargetUrlOptions
 ): string {
+  let pathUrl = `${basePath}/`;
+
   if (mode === 'stats') {
-    return `${basePath}/stats`;
-  }
-  if (mode === 'compare') {
+    pathUrl = `${basePath}/stats`;
+  } else if (mode === 'compare') {
     if (compA && compB) {
-      return `${basePath}/compare/${formatFrameworkSlug(compA)}/${formatFrameworkSlug(compB)}`;
+      pathUrl = `${basePath}/compare/${formatFrameworkSlug(compA)}/${formatFrameworkSlug(compB)}`;
+    } else if (compA) {
+      pathUrl = `${basePath}/compare/${formatFrameworkSlug(compA)}`;
+    } else {
+      pathUrl = `${basePath}/compare`;
     }
-    if (compA) {
-      return `${basePath}/compare/${formatFrameworkSlug(compA)}`;
+  } else if (mode === 'country') {
+    pathUrl = `${basePath}/countries`;
+  } else if (framework) {
+    pathUrl = `${basePath}/${formatFrameworkSlug(framework)}`;
+  }
+
+  if (!options) {
+    return pathUrl;
+  }
+
+  const query = new URLSearchParams();
+  if (mode === 'stats') {
+    if (options.statsIndicator && options.statsIndicator !== 'population') {
+      query.set('indicator', options.statsIndicator);
     }
-    return `${basePath}/compare`;
+    if (options.statsFrameworkId && options.statsFrameworkId !== 'all') {
+      query.set('f', options.statsFrameworkId);
+    }
+  } else if (mode === 'framework' && framework) {
+    if (
+      options.frameworkYear != null &&
+      options.frameworkYear !== DEFAULT_MAX_YEAR
+    ) {
+      query.set('year', String(options.frameworkYear));
+    }
+    if (options.frameworkTab === 'table') {
+      query.set('tab', 'table');
+    }
   }
-  if (mode === 'country') {
-    return `${basePath}/countries`;
+
+  if (options.countryCode) {
+    query.set('country', options.countryCode);
   }
-  if (framework) {
-    return `${basePath}/${formatFrameworkSlug(framework)}`;
-  }
-  return `${basePath}/`;
+
+  const qs = query.toString();
+  return qs ? `${pathUrl}?${qs}` : pathUrl;
 }

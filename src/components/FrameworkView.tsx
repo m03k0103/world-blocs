@@ -18,6 +18,10 @@ interface FrameworkViewProps {
   onSelectFramework: (framework: Framework | null) => void;
   onSelectCountry: (country: Country) => void;
   selectedCountryAlpha3?: string | null;
+  selectedYear?: number;
+  onYearChange?: (year: number) => void;
+  activeTab?: 'map' | 'table';
+  onTabChange?: (tab: 'map' | 'table') => void;
 }
 
 export const FrameworkView: React.FC<FrameworkViewProps> = ({
@@ -25,12 +29,29 @@ export const FrameworkView: React.FC<FrameworkViewProps> = ({
   onSelectFramework,
   onSelectCountry,
   selectedCountryAlpha3,
+  selectedYear: propSelectedYear,
+  onYearChange,
+  activeTab: propActiveTab,
+  onTabChange,
 }) => {
   const { t, language } = useLanguage();
   const currentMaxYear = 2026;
-  const [selectedYear, setSelectedYear] = useState<number>(currentMaxYear);
-  const [activeTab, setActiveTab] = useState<'map' | 'table'>('map');
+  const [internalYear, setInternalYear] = useState<number>(currentMaxYear);
+  const [internalTab, setInternalTab] = useState<'map' | 'table'>('map');
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
+
+  const selectedYear = propSelectedYear ?? internalYear;
+  const activeTab = propActiveTab ?? internalTab;
+
+  const handleYearChange = (year: number) => {
+    setInternalYear(year);
+    onYearChange?.(year);
+  };
+
+  const handleTabChange = (tab: 'map' | 'table') => {
+    setInternalTab(tab);
+    onTabChange?.(tab);
+  };
 
   // カテゴリでフィルタリングされた枠組みリスト
   const filteredFrameworks = useMemo(() => {
@@ -164,7 +185,7 @@ export const FrameworkView: React.FC<FrameworkViewProps> = ({
               onSelect={(found) => {
                 onSelectFramework(found);
                 if (found) {
-                  setSelectedYear(currentMaxYear);
+                  handleYearChange(currentMaxYear);
                 }
               }}
             />
@@ -214,7 +235,7 @@ export const FrameworkView: React.FC<FrameworkViewProps> = ({
           minYear={selectedFramework.establishedYear}
           maxYear={currentMaxYear}
           currentYear={selectedYear}
-          onYearChange={setSelectedYear}
+          onYearChange={handleYearChange}
           milestones={milestones}
         />
       )}
@@ -257,7 +278,7 @@ export const FrameworkView: React.FC<FrameworkViewProps> = ({
           {/* タブ切り替え（地図 / リスト） */}
           <div className="flex items-center gap-1 bg-slate-100 dark:bg-slate-700 p-1 rounded-xl shrink-0 self-start sm:self-auto">
             <button
-              onClick={() => setActiveTab('map')}
+              onClick={() => handleTabChange('map')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'map'
                   ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'
@@ -268,7 +289,7 @@ export const FrameworkView: React.FC<FrameworkViewProps> = ({
               {t('viewMapTab')}
             </button>
             <button
-              onClick={() => setActiveTab('table')}
+              onClick={() => handleTabChange('table')}
               className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-all cursor-pointer ${
                 activeTab === 'table'
                   ? 'bg-white dark:bg-slate-900 text-blue-600 dark:text-blue-400 shadow-sm'

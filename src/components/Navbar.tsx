@@ -3,18 +3,21 @@ import type { ViewMode, Country, Framework } from '../types';
 import { Globe, Layers, GitCompare, Shield, Languages, BarChart3, Sun, Moon } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getInitialTheme, applyTheme, toggleThemeMode, type ThemeMode } from '../utils/themeUtils';
+import { ShareUrlButton } from './ShareUrlButton';
 
 interface NavbarProps {
   currentMode: ViewMode;
   onModeChange: (mode: ViewMode) => void;
   onSelectCountry?: (country: Country) => void;
   onSelectFramework: (framework: Framework | null) => void;
+  onShareCopied?: () => void;
 }
 
 export const Navbar: React.FC<NavbarProps> = ({
   currentMode,
   onModeChange,
   onSelectFramework,
+  onShareCopied,
 }) => {
   const { language, setLanguage, t } = useLanguage();
   const [theme, setTheme] = useState<ThemeMode>(() => getInitialTheme());
@@ -98,8 +101,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             ))}
           </nav>
 
-          {/* 右側ユーティリティ（言語切替 ＋ テーマ切替） */}
+          {/* 右側ユーティリティ（URL共有 ＋ 言語切替 ＋ テーマ切替） */}
           <div className="order-2 md:order-3 flex items-center gap-1.5 sm:gap-2 shrink-0">
+            <ShareUrlButton variant="navbar" onCopied={onShareCopied} />
 
             {/* 日英切替トグル */}
             <div className="flex items-center bg-slate-100 dark:bg-slate-800 p-1 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-bold">

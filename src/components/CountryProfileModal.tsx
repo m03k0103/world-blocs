@@ -6,17 +6,20 @@ import { HISTORICAL_ENTITY_BY_ALPHA3 } from '../data/countries';
 import { X, Award, History, Users, DollarSign, TrendingUp, Sparkles, Landmark } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
 import { getMembershipDateDetail, getEffectiveMembershipYear, formatDateString } from '../utils/date';
+import { ShareUrlButton } from './ShareUrlButton';
 
 interface CountryProfileModalProps {
   country: Country | null;
   onClose: () => void;
   onSelectFramework: (framework: Framework) => void;
+  onShareCopied?: () => void;
 }
 
 export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
   country,
   onClose,
   onSelectFramework,
+  onShareCopied,
 }) => {
   const { t, language } = useLanguage();
 
@@ -120,14 +123,17 @@ export const CountryProfileModal: React.FC<CountryProfileModalProps> = ({
             </div>
           </div>
 
-          <button
-            onClick={onClose}
-            aria-label={language === 'ja' ? '閉じる' : 'Close'}
-            title={language === 'ja' ? '閉じる' : 'Close'}
-            className="p-2 hover:bg-white/10 rounded-full text-slate-300 hover:text-white transition-colors cursor-pointer"
-          >
-            <X className="w-5 h-5" />
-          </button>
+          <div className="flex items-center gap-1.5 shrink-0">
+            <ShareUrlButton variant="modal" onCopied={onShareCopied} />
+            <button
+              onClick={onClose}
+              aria-label={language === 'ja' ? '閉じる' : 'Close'}
+              title={language === 'ja' ? '閉じる' : 'Close'}
+              className="p-2 hover:bg-white/10 rounded-full text-slate-300 hover:text-white transition-colors cursor-pointer"
+            >
+              <X className="w-5 h-5" />
+            </button>
+          </div>
         </div>
 
         {/* モーダルボディ（スクロール領域） */}

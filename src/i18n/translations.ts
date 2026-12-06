@@ -19,6 +19,13 @@ export const translations = {
     footerRecorded: '収録枠組み',
     rights: 'World Blocs 2026',
     all: 'すべて表示',
+    shareUrl: 'URLコピー',
+    shareUrlTitle: 'この表示状態のURLをコピー',
+    shareUrlCopied: 'この表示状態のURLをクリップボードにコピーしました',
+    footerCreator: '制作',
+    footerSisterTools: '姉妹ツール',
+    sisterGiinDesc: '国会議員 属性データ可視化ダッシュボード',
+    sisterPmhubDesc: '政策会議ウォッチ',
     
     // 枠組みビュー
     frameworkPlaceholder: '-- 枠組み・条約を選択してください --',
@@ -145,6 +152,13 @@ export const translations = {
     footerRecorded: 'Frameworks Recorded',
     rights: 'World Blocs 2026',
     all: 'Show All',
+    shareUrl: 'Copy URL',
+    shareUrlTitle: 'Copy URL for current view',
+    shareUrlCopied: 'Copied current view URL to clipboard',
+    footerCreator: 'Created by',
+    footerSisterTools: 'Related Tools',
+    sisterGiinDesc: 'Diet Members Attributes Visualizer',
+    sisterPmhubDesc: 'Policy Meeting Hub',
 
     // Framework View
     frameworkPlaceholder: '-- Select Framework or Treaty --',

@@ -17,6 +17,9 @@ interface StatsViewProps {
   selectedCountryAlpha3?: string | null;
   initialIndicator?: StatIndicatorId;
   initialFrameworkId?: string;
+  activeIndicator?: StatIndicatorId;
+  selectedFrameworkId?: string;
+  onIndicatorChange?: (indicator: StatIndicatorId) => void;
   onFrameworkChange?: (frameworkId: string) => void;
 }
 
@@ -25,12 +28,28 @@ export const StatsView: React.FC<StatsViewProps> = ({
   selectedCountryAlpha3,
   initialIndicator = 'population',
   initialFrameworkId = 'all',
+  activeIndicator: propActiveIndicator,
+  selectedFrameworkId: propSelectedFrameworkId,
+  onIndicatorChange,
   onFrameworkChange,
 }) => {
   const { language } = useLanguage();
 
-  const [activeIndicator, setActiveIndicator] = useState<StatIndicatorId>(initialIndicator);
-  const [selectedFrameworkId, setSelectedFrameworkId] = useState<string>(initialFrameworkId);
+  const [internalIndicator, setInternalIndicator] = useState<StatIndicatorId>(initialIndicator);
+  const [internalFrameworkId, setInternalFrameworkId] = useState<string>(initialFrameworkId);
+
+  const activeIndicator = propActiveIndicator ?? internalIndicator;
+  const selectedFrameworkId = propSelectedFrameworkId ?? internalFrameworkId;
+
+  const handleSelectIndicator = (nextInd: StatIndicatorId) => {
+    setInternalIndicator(nextInd);
+    onIndicatorChange?.(nextInd);
+  };
+
+  const handleSelectFrameworkId = (nextFwId: string) => {
+    setInternalFrameworkId(nextFwId);
+    onFrameworkChange?.(nextFwId);
+  };
 
   const indicatorMeta = STAT_INDICATORS[activeIndicator];
 
@@ -77,8 +96,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
                 selectedFramework={selectedFramework}
                 onSelect={(fw) => {
                   const newId = fw ? fw.id : 'all';
-                  setSelectedFrameworkId(newId);
-                  onFrameworkChange?.(newId);
+                  handleSelectFrameworkId(newId);
                 }}
                 placeholder={language === 'ja' ? '🌐 全世界（すべての国・地域）' : '🌐 Worldwide (All Countries)'}
               />
@@ -86,8 +104,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
             {selectedFrameworkId !== 'all' && (
               <button
                 onClick={() => {
-                  setSelectedFrameworkId('all');
-                  onFrameworkChange?.('all');
+                  handleSelectFrameworkId('all');
                 }}
                 className="text-xs px-2.5 py-1.5 rounded-lg text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-200/60 dark:hover:bg-slate-700 transition-colors cursor-pointer"
               >
@@ -100,7 +117,7 @@ export const StatsView: React.FC<StatsViewProps> = ({
         {/* 指標切り替えタブ */}
         <StatsIndicatorTabs
           activeIndicator={activeIndicator}
-          onSelectIndicator={setActiveIndicator}
+          onSelectIndicator={handleSelectIndicator}
           language={language}
         />
       </div>
