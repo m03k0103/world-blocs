@@ -260,7 +260,7 @@ def main() -> None:
     draw.line([(left_x, 534 * SCALE), (1132 * SCALE, 534 * SCALE)], fill=(51, 65, 85, 160), width=1 * SCALE)
     draw.text(
         (left_x, 554 * SCALE),
-        "m03k0103.github.io/world-blocs",
+        "blocs.sibw.dev",
         font=font_url,
         fill=(148, 163, 184, 255),
     )

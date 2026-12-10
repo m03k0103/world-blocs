@@ -2,12 +2,12 @@
 .SYNOPSIS
     Local OWASP ZAP DAST Runner for Windows PowerShell (Template)
 .EXAMPLE
-    .\scripts\run-zap-scan.ps1 -ScanMode baseline -TargetUrl http://127.0.0.1:8006/world-blocs/
+    .\scripts\run-zap-scan.ps1 -ScanMode baseline -TargetUrl http://127.0.0.1:8006/
 #>
 param(
     [ValidateSet("baseline", "full")]
     [string]$ScanMode = "baseline",
-    [string]$TargetUrl = "http://127.0.0.1:8006/world-blocs/",
+    [string]$TargetUrl = "http://127.0.0.1:8006/",
     [string]$ProjectName = "World"
 )
 

@@ -14,6 +14,7 @@ import { useLanguage } from './context/LanguageContext';
 import { useAppRouter } from './hooks/useAppRouter';
 
 const CREATOR_GITHUB_URL = 'https://github.com/m03k0103';
+const PORTAL_URL = 'https://sibw.dev';
 
 function AppContent() {
   const { t } = useLanguage();
@@ -73,12 +74,12 @@ function AppContent() {
   const sisterTools = [
     {
       name: 'Giin',
-      url: 'https://m03k0103.github.io/Giin/',
+      url: 'https://giin.sibw.dev/',
       desc: t('sisterGiinDesc'),
     },
     {
       name: 'PMHub',
-      url: 'https://m03k0103.github.io/PMHub/',
+      url: 'https://pmhub.sibw.dev/',
       desc: t('sisterPmhubDesc'),
     },
   ];
@@ -177,6 +178,16 @@ function AppContent() {
                   <ExternalLink className="w-3 h-3 opacity-70" />
                 </a>
               </span>
+              <span className="text-slate-300 dark:text-slate-700">|</span>
+              <a
+                href={PORTAL_URL}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-0.5 font-medium text-slate-600 dark:text-slate-300 hover:text-blue-600 dark:hover:text-blue-400 transition-colors"
+              >
+                <span>sibw.dev</span>
+                <ExternalLink className="w-3 h-3 opacity-70" />
+              </a>
             </div>
 
             <div className="flex items-center gap-6 tabular-nums">

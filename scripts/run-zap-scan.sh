@@ -5,10 +5,10 @@ set -euo pipefail
 # Usage:
 #   ./scripts/run-zap-scan.sh [baseline|full] [TARGET_URL]
 # Example:
-#   ./scripts/run-zap-scan.sh baseline http://127.0.0.1:8006/world-blocs/
+#   ./scripts/run-zap-scan.sh baseline http://127.0.0.1:8006/
 
 SCAN_MODE="${1:-baseline}"
-DEFAULT_TARGET_URL="${ZAP_TARGET_URL:-http://127.0.0.1:8006/world-blocs/}"
+DEFAULT_TARGET_URL="${ZAP_TARGET_URL:-http://127.0.0.1:8006/}"
 TARGET_URL="${2:-$DEFAULT_TARGET_URL}"
 PROJECT_NAME="${ZAP_PROJECT_NAME:-World}"
 

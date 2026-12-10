@@ -9,81 +9,85 @@ import { findFramework } from '../frameworkUtils';
 import { resolveDynamicOgp, isSocialCrawler } from '../../../functions/ogpMeta';
 
 describe('routing', () => {
-  const base = '/world-blocs';
+  const base = '';
 
   it('parses root path as framework home', () => {
-    const res = parseRouteFromUrl(base, '/world-blocs/', '', '');
+    const res = parseRouteFromUrl(base, '/', '', '');
     expect(res.mode).toBe('framework');
     expect(res.framework).toBeNull();
   });
 
-  it('parses framework path /{ACRONYM}', () => {
-    const res = parseRouteFromUrl(base, '/world-blocs/NATO', '', '');
+  it('parses framework path /{ACRONYM} and legacy /world-blocs/{ACRONYM}', () => {
+    const res = parseRouteFromUrl(base, '/NATO', '', '');
     expect(res.mode).toBe('framework');
     expect(res.framework?.id).toBe('nato');
+
+    const resLegacy = parseRouteFromUrl(base, '/world-blocs/NATO', '', '');
+    expect(resLegacy.mode).toBe('framework');
+    expect(resLegacy.framework?.id).toBe('nato');
   });
 
   it('parses stats and countries paths', () => {
-    expect(parseRouteFromUrl(base, '/world-blocs/stats', '', '').mode).toBe('stats');
-    expect(parseRouteFromUrl(base, '/world-blocs/countries', '', '').mode).toBe('country');
-    expect(parseRouteFromUrl(base, '/world-blocs/country', '', '').mode).toBe('country');
+    expect(parseRouteFromUrl(base, '/stats', '', '').mode).toBe('stats');
+    expect(parseRouteFromUrl(base, '/countries', '', '').mode).toBe('country');
+    expect(parseRouteFromUrl(base, '/country', '', '').mode).toBe('country');
   });
 
   it('parses compare paths with two segments or combined -vs- slug', () => {
-    const res1 = parseRouteFromUrl(base, '/world-blocs/compare/NATO/EU', '', '');
+    const res1 = parseRouteFromUrl(base, '/compare/NATO/EU', '', '');
     expect(res1.mode).toBe('compare');
     expect(res1.compareA?.id).toBe('nato');
     expect(res1.compareB?.id).toBe('eu');
 
-    const res2 = parseRouteFromUrl(base, '/world-blocs/compare/G7-vs-BRICS', '', '');
+    const res2 = parseRouteFromUrl(base, '/compare/G7-vs-BRICS', '', '');
     expect(res2.mode).toBe('compare');
     expect(res2.compareA?.id).toBe('g7');
     expect(res2.compareB?.id).toBe('brics');
   });
 
   it('parses query parameter fallbacks', () => {
-    const resCompare = parseRouteFromUrl(base, '/world-blocs/', '?mode=compare&a=g7&b=brics', '');
+    const resCompare = parseRouteFromUrl(base, '/', '?mode=compare&a=g7&b=brics', '');
     expect(resCompare.mode).toBe('compare');
     expect(resCompare.compareA?.id).toBe('g7');
     expect(resCompare.compareB?.id).toBe('brics');
 
-    const resFw = parseRouteFromUrl(base, '/world-blocs/', '?f=asean', '');
+    const resFw = parseRouteFromUrl(base, '/', '?f=asean', '');
     expect(resFw.mode).toBe('framework');
     expect(resFw.framework?.id).toBe('asean');
   });
 
   it('parses hash fallbacks', () => {
-    const resHashCompare = parseRouteFromUrl(base, '/world-blocs/', '', '#/compare/NATO/EU');
+    const resHashCompare = parseRouteFromUrl(base, '/', '', '#/compare/NATO/EU');
     expect(resHashCompare.mode).toBe('compare');
     expect(resHashCompare.compareA?.id).toBe('nato');
     expect(resHashCompare.compareB?.id).toBe('eu');
 
-    const resHashFw = parseRouteFromUrl(base, '/world-blocs/', '', '#/G20');
+    const resHashFw = parseRouteFromUrl(base, '/', '', '#/G20');
     expect(resHashFw.mode).toBe('framework');
     expect(resHashFw.framework?.id).toBe('g20');
   });
 
-  it('builds target URLs correctly via getTargetUrl', () => {
+  it('builds root-relative target URLs correctly via getTargetUrl', () => {
     const nato = findFramework('nato')!;
     const eu = findFramework('eu')!;
 
-    expect(getTargetUrl(base, 'stats', null, null, null)).toBe('/world-blocs/stats');
-    expect(getTargetUrl(base, 'country', null, null, null)).toBe('/world-blocs/countries');
-    expect(getTargetUrl(base, 'framework', null, null, null)).toBe('/world-blocs/');
+    expect(getTargetUrl(base, 'stats', null, null, null)).toBe('/stats');
+    expect(getTargetUrl(base, 'country', null, null, null)).toBe('/countries');
+    expect(getTargetUrl(base, 'framework', null, null, null)).toBe('/');
     expect(getTargetUrl(base, 'framework', nato, null, null)).toBe(
-      `/world-blocs/${formatFrameworkSlug(nato)}`
+      `/${formatFrameworkSlug(nato)}`
     );
-    expect(getTargetUrl(base, 'compare', null, null, null)).toBe('/world-blocs/compare');
+    expect(getTargetUrl(base, 'compare', null, null, null)).toBe('/compare');
     expect(getTargetUrl(base, 'compare', null, nato, null)).toBe(
-      `/world-blocs/compare/${formatFrameworkSlug(nato)}`
+      `/compare/${formatFrameworkSlug(nato)}`
     );
     expect(getTargetUrl(base, 'compare', null, nato, eu)).toBe(
-      `/world-blocs/compare/${formatFrameworkSlug(nato)}/${formatFrameworkSlug(eu)}`
+      `/compare/${formatFrameworkSlug(nato)}/${formatFrameworkSlug(eu)}`
     );
   });
 
   it('parses deep-link query parameters (country, indicator, f, year, tab)', () => {
-    const resFw = parseRouteFromUrl(base, '/world-blocs/NATO', '?year=1999&tab=table&country=jpn', '');
+    const resFw = parseRouteFromUrl(base, '/NATO', '?year=1999&tab=table&country=jpn', '');
     expect(resFw.mode).toBe('framework');
     expect(resFw.framework?.id).toBe('nato');
     expect(resFw.frameworkYear).toBe(1999);
@@ -92,7 +96,7 @@ describe('routing', () => {
 
     const resStats = parseRouteFromUrl(
       base,
-      '/world-blocs/stats',
+      '/stats',
       '?indicator=income_level&f=g20&country=usa',
       ''
     );
@@ -103,7 +107,7 @@ describe('routing', () => {
 
     const resQueryFallback = parseRouteFromUrl(
       base,
-      '/world-blocs/',
+      '/',
       '?mode=stats&indicator=gdp&f=g7&country=EUR',
       ''
     );
@@ -116,7 +120,7 @@ describe('routing', () => {
   it('ignores invalid deep-link parameter values safely', () => {
     const res = parseRouteFromUrl(
       base,
-      '/world-blocs/stats',
+      '/stats',
       '?indicator=unknown_ind&country=INVALID999&year=9999&tab=other',
       ''
     );
@@ -135,7 +139,7 @@ describe('routing', () => {
         frameworkTab: 'table',
         countryCode: 'POL',
       })
-    ).toBe('/world-blocs/NATO?year=1999&tab=table&country=POL');
+    ).toBe('/NATO?year=1999&tab=table&country=POL');
 
     // Default year (2026) and default tab ('map') are omitted
     expect(
@@ -143,7 +147,7 @@ describe('routing', () => {
         frameworkYear: DEFAULT_MAX_YEAR,
         frameworkTab: 'map',
       })
-    ).toBe('/world-blocs/NATO');
+    ).toBe('/NATO');
 
     expect(
       getTargetUrl(base, 'stats', null, null, null, {
@@ -151,7 +155,7 @@ describe('routing', () => {
         statsFrameworkId: 'g20',
         countryCode: 'JPN',
       })
-    ).toBe('/world-blocs/stats?indicator=income_level&f=g20&country=JPN');
+    ).toBe('/stats?indicator=income_level&f=g20&country=JPN');
 
     // Default stats options are omitted
     expect(
@@ -159,7 +163,7 @@ describe('routing', () => {
         statsIndicator: 'population',
         statsFrameworkId: 'all',
       })
-    ).toBe('/world-blocs/stats');
+    ).toBe('/stats');
   });
 
   it('resolves dynamic OGP metadata and detects social crawlers', () => {
@@ -167,11 +171,11 @@ describe('routing', () => {
     expect(isSocialCrawler('facebookexternalhit/1.1')).toBe(true);
     expect(isSocialCrawler('Mozilla/5.0 Chrome/120.0.0.0')).toBe(false);
 
-    const ogpDefault = resolveDynamicOgp(new URL('https://example.com/world-blocs/'));
+    const ogpDefault = resolveDynamicOgp(new URL('https://blocs.sibw.dev/'));
     expect(ogpDefault.isDefault).toBe(true);
 
     const ogpNato = resolveDynamicOgp(
-      new URL('https://example.com/world-blocs/NATO?year=1999&country=JPN')
+      new URL('https://blocs.sibw.dev/NATO?year=1999&country=JPN')
     );
     expect(ogpNato.isDefault).toBe(false);
     expect(ogpNato.title).toContain('NATO');
@@ -180,7 +184,7 @@ describe('routing', () => {
     expect(ogpNato.title).toContain('日本');
 
     const ogpStats = resolveDynamicOgp(
-      new URL('https://example.com/world-blocs/stats?indicator=income_level&f=g20')
+      new URL('https://blocs.sibw.dev/stats?indicator=income_level&f=g20')
     );
     expect(ogpStats.isDefault).toBe(false);
     expect(ogpStats.title).toContain('所得水準別分類');

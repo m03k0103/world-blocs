@@ -8,7 +8,7 @@ export default defineConfig({
     react(),
     tailwindcss(),
   ],
-  base: '/world-blocs/',
+  base: '/',
   build: {
     outDir: 'docs',
     emptyOutDir: true,

@@ -18,18 +18,36 @@ declare class HTMLRewriter {
 const STATIC_EXT_PATTERN =
   /\.(?:js|mjs|css|png|jpg|jpeg|gif|webp|svg|ico|json|woff2?|ttf|map|txt|xml)$/i;
 
+/**
+ * *.pages.dev プレビュードメインへの検索インデックスを防止する。
+ * 独自ドメイン (blocs.sibw.dev) には X-Robots-Tag を付与しない。
+ */
+function withPagesDevNoIndex(response: Response, hostname: string): Response {
+  if (!hostname.toLowerCase().endsWith('.pages.dev')) {
+    return response;
+  }
+  const headers = new Headers(response.headers);
+  headers.set('X-Robots-Tag', 'noindex, nofollow');
+  return new Response(response.body, {
+    status: response.status,
+    statusText: response.statusText,
+    headers,
+  });
+}
+
 export async function onRequest(context: PagesContext): Promise<Response> {
   const { request } = context;
   const url = new URL(request.url);
 
   if (STATIC_EXT_PATTERN.test(url.pathname)) {
-    return context.next();
+    const res = await context.next();
+    return withPagesDevNoIndex(res, url.hostname);
   }
 
   const response = await context.next();
   const contentType = response.headers.get('content-type') || '';
   if (!contentType.includes('text/html')) {
-    return response;
+    return withPagesDevNoIndex(response, url.hostname);
   }
 
   const userAgent = request.headers.get('user-agent');
@@ -38,14 +56,12 @@ export async function onRequest(context: PagesContext): Promise<Response> {
 
   // SNSクローラ、または動的パラメータ/パス付きアクセス時にメタタグを書き換える
   if (!isSocialCrawler(userAgent) && !forceOgp && ogp.isDefault) {
-    return response;
+    return withPagesDevNoIndex(response, url.hostname);
   }
 
-  const imageUrl = `${url.origin}${
-    url.pathname.toLowerCase().startsWith('/world-blocs') ? '/world-blocs/ogp.png' : '/ogp.png'
-  }`;
+  const imageUrl = `${url.origin}/ogp.png`;
 
-  return new HTMLRewriter()
+  const transformed = new HTMLRewriter()
     .on('title', {
       element(el) {
         el.setInnerContent(ogp.title);
@@ -97,4 +113,6 @@ export async function onRequest(context: PagesContext): Promise<Response> {
       },
     })
     .transform(response);
+
+  return withPagesDevNoIndex(transformed, url.hostname);
 }

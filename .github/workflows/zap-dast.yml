@@ -34,8 +34,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      TARGET_URL: "http://127.0.0.1:8006/world-blocs/"
-      HEALTH_URL: "http://127.0.0.1:8006/world-blocs/"
+      TARGET_URL: "http://127.0.0.1:8006/"
+      HEALTH_URL: "http://127.0.0.1:8006/"
 
     steps:
       - name: Checkout repository
