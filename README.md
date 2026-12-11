@@ -3,7 +3,7 @@
 
 G7, EU, NATO, AUKUS, Quad, CPTPP, RCEP, パリ協定などの国際的な枠組みや主要条約の参加国・締結国を、世界地図とタイムライン上で直感的に可視化・比較探索できるWebプラットフォームです。
 
-GitHub Pages で完全静的ホスティング（サーバーレス）として動作します。
+Cloudflare Pages（静的ホスティング＋Pages Functions）で動作します。
 
 ---
 
@@ -53,7 +53,7 @@ GitHub Pages で完全静的ホスティング（サーバーレス）として�
 - **ビルドツール**: Vite
 - **地図描画**: D3.js (`d3-geo`, `topojson-client`) + Natural Earth TopoJSON (110m)
 - **UIスタイリング**: Tailwind CSS v4 + Lucide Icons
-- **CI/CD**: GitHub Actions (GitHub Pages 自動デプロイ)
+- **ホスティング / CI/CD**: Cloudflare Pages (Git 連携の自動デプロイ) / GitHub Actions (OWASP ZAP DAST)
 
 ---
 
@@ -80,23 +80,27 @@ npm run preview
 
 ---
 
-## GitHub Pages での公開手順
+## Cloudflare Pages での公開手順
 
-GitHub Pages の公開用ファイルは **`docs/`** フォルダ配下に生成・配置されます。
+本アプリは Cloudflare Pages で公開します（本番: https://blocs.sibw.dev/）。ビルド成果物は **`docs/`** に出力されます。
 
 ### 1. GitHub へのプッシュ
 ```bash
-git remote add origin https://github.com/m03k0103/world-blocs.git
+git remote add origin https://github.com/sibw-dev/world-blocs.git
 git branch -M main
 git push -u origin main
 ```
 
-### 2. GitHub Pages の有効化
-1. リポジトリの **Settings** > **Pages** を開きます。
-2. **Build and deployment** の設定：
-   - **Source**: `Deploy from a branch` を選択
-   - **Branch**: `main` ブランチ、フォルダを **`/docs`** に選択
-3. **Save** をクリックすると、数分で `https://m03k0103.github.io/world-blocs/` にて公開されます！
+### 2. Cloudflare Pages プロジェクトの作成
+1. Cloudflare ダッシュボードの **Workers & Pages** > **Create** > **Pages** > **Connect to Git** でリポジトリ `sibw-dev/world-blocs` を連携します。
+2. ビルド設定：
+   - **Production branch**: `main`
+   - **Build command**: `npm run build`
+   - **Build output directory**: `docs`
+3. **Save and Deploy** で初回デプロイを実行します。
+4. **Custom domains** から `blocs.sibw.dev` を追加して有効化します。
+
+`*.pages.dev` ドメインは `public/_headers` と `functions/_middleware.ts` により `X-Robots-Tag: noindex, nofollow` が付与されます。
 
 ---
 
